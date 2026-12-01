@@ -1,0 +1,1047 @@
+/* ==========================================
+   01. DASHBOARD BASE
+========================================== */
+
+.dashboard {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 24px;
+}
+
+.dashboard,
+.dashboard *,
+.dashboard *::before,
+.dashboard *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   02. ANIMATED ROSE BACKGROUND
+========================================== */
+
+.animatedSection {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-width: 0;
+
+  overflow: hidden;
+
+  border-radius: 28px;
+
+  border: 1px solid rgba(255, 228, 235, 0.85);
+
+  background: linear-gradient(
+    125deg,
+    #ffffff 0%,
+    #fff9fb 20%,
+    #ffe8ef 40%,
+    #f9dce5 50%,
+    #ffe8ef 60%,
+    #fff9fb 80%,
+    #ffffff 100%
+  );
+
+  background-size: 350% 350%;
+
+  animation:
+    backgroundShift 24s ease-in-out infinite;
+
+  box-shadow:
+    0 12px 40px rgba(160, 65, 95, 0.07);
+}
+
+@keyframes backgroundShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ==========================================
+   03. ROSE BACKGROUND DECORATIONS
+========================================== */
+
+.backgroundCircle {
+  position: absolute;
+
+  z-index: -1;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  filter: blur(12px);
+
+  opacity: 0.55;
+}
+
+.backgroundCircleOne {
+  width: 320px;
+  height: 320px;
+
+  top: -110px;
+  right: -90px;
+
+  background: rgba(248, 177, 198, 0.28);
+
+  animation:
+    decorationFloat 13s ease-in-out infinite;
+}
+
+.backgroundCircleTwo {
+  width: 380px;
+  height: 380px;
+
+  bottom: -170px;
+  left: -100px;
+
+  background: rgba(226, 141, 167, 0.22);
+
+  animation:
+    decorationFloat 17s ease-in-out infinite reverse;
+}
+
+@keyframes decorationFloat {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(25px, -20px);
+  }
+}
+
+/* ==========================================
+   04. DASHBOARD HEADING
+========================================== */
+
+.heading {
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 14px;
+
+  padding: 38px 20px 0;
+
+  text-align: center;
+}
+
+.headingBadge {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 9px 18px;
+
+  border-radius: 999px;
+
+  border: 1px solid rgba(172, 64, 90, 0.16);
+
+  background: rgba(255, 255, 255, 0.7);
+
+  color: #a04462;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  backdrop-filter: blur(12px);
+}
+
+.headingTitle {
+  margin: 0;
+
+  color: #27354d;
+
+  font-size: clamp(20px, 2.5vw, 30px);
+
+  font-weight: 800;
+
+  line-height: 1.8;
+}
+
+/* ==========================================
+   05. ORBIT STAGE
+========================================== */
+
+.orbitStage {
+  position: relative;
+
+  width: 100%;
+
+  height: 700px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================
+   06. CENTER CIRCLE
+========================================== */
+
+.orbitCenter {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  z-index: 2;
+
+  width: 170px;
+  height: 170px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.96),
+    rgba(239, 237, 255, 0.9)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+
+  box-shadow:
+    0 15px 45px rgba(111, 94, 166, 0.14),
+    inset 0 0 25px rgba(255, 255, 255, 0.8);
+}
+
+/* ==========================================
+   07. CENTER RINGS
+========================================== */
+
+.orbitCenter::before {
+  content: "";
+
+  position: absolute;
+
+  inset: -22px;
+
+  border-radius: 50%;
+
+  border: 1px dashed rgba(108, 113, 190, 0.33);
+
+  animation:
+    centerRingSpin 28s linear infinite;
+}
+
+.orbitCenter::after {
+  content: "";
+
+  position: absolute;
+
+  inset: -43px;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(136, 125, 211, 0.13);
+
+  animation:
+    centerRingSpin 38s linear infinite reverse;
+}
+
+@keyframes centerRingSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================
+   08. CENTER CONTENT
+========================================== */
+
+.centerContent {
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  text-align: center;
+}
+
+.centerSubtitle {
+  color: #8083a0;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.centerTitle {
+  color: #5b56a1;
+
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.centerDot {
+  width: 8px;
+  height: 8px;
+
+  margin-top: 5px;
+
+  border-radius: 50%;
+
+  background: #8f80e8;
+
+  box-shadow:
+    0 0 0 6px rgba(143, 128, 232, 0.12);
+}
+
+/* ==========================================
+   09. MAIN ORBIT
+========================================== */
+
+.orbitTrack {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 490px;
+  height: 490px;
+
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+
+  animation:
+    orbitRotate 62s linear infinite;
+}
+
+@keyframes orbitRotate {
+  from {
+    transform:
+      translate(-50%, -50%)
+      rotate(0deg);
+  }
+
+  to {
+    transform:
+      translate(-50%, -50%)
+      rotate(360deg);
+  }
+}
+
+/* ==========================================
+   10. FOUR CARD POSITIONS
+========================================== */
+
+.orbitPosition {
+  position: absolute;
+
+  z-index: 3;
+
+  width: 220px;
+
+  transform: translate(-50%, -50%);
+}
+
+/* Top */
+
+.positionTop {
+  top: 0;
+  left: 50%;
+}
+
+/* Right */
+
+.positionRight {
+  top: 50%;
+  left: 100%;
+}
+
+/* Bottom */
+
+.positionBottom {
+  top: 100%;
+  left: 50%;
+}
+
+/* Left */
+
+.positionLeft {
+  top: 50%;
+  left: 0;
+}
+
+/* ==========================================
+   11. COUNTER ROTATION
+========================================== */
+
+.counterRotation {
+  width: 100%;
+
+  animation:
+    counterRotate 62s linear infinite;
+}
+
+@keyframes counterRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* ==========================================
+   12. FLOATING MOVEMENT
+========================================== */
+
+.floatingCard {
+  width: 100%;
+
+  animation:
+    cardFloat 5s ease-in-out infinite;
+}
+
+.positionRight .floatingCard {
+  animation-delay: -1.3s;
+}
+
+.positionBottom .floatingCard {
+  animation-delay: -2.5s;
+}
+
+.positionLeft .floatingCard {
+  animation-delay: -3.7s;
+}
+
+@keyframes cardFloat {
+  0%,
+  100% {
+    transform:
+      translateY(0)
+      rotate(-1.5deg);
+  }
+
+  50% {
+    transform:
+      translateY(-13px)
+      rotate(1.5deg);
+  }
+}
+
+/* ==========================================
+   13. FEATURE CARDS
+========================================== */
+
+.featureCard {
+  position: relative;
+
+  width: 100%;
+  min-height: 162px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  padding: 22px 16px;
+
+  border-radius: 24px;
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
+
+  background: rgba(255, 255, 255, 0.85);
+
+  backdrop-filter: blur(16px);
+
+  box-shadow:
+    0 12px 30px rgba(49, 61, 95, 0.1);
+
+  color: #26344c;
+
+  text-decoration: none;
+
+  transition:
+    background 250ms ease,
+    box-shadow 250ms ease,
+    transform 250ms ease;
+}
+
+.featureCard:hover {
+  background: rgba(255, 255, 255, 0.97);
+
+  transform:
+    translateY(-4px)
+    scale(1.035);
+
+  box-shadow:
+    0 20px 42px rgba(49, 61, 95, 0.15);
+}
+
+.featureCard:focus-visible {
+  outline: 3px solid #7267d8;
+  outline-offset: 4px;
+}
+
+/* ==========================================
+   14. FEATURE ICON
+========================================== */
+
+.featureIcon {
+  display: flex;
+
+  width: 54px;
+  height: 54px;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 17px;
+}
+
+/* Categories */
+
+.categories .featureIcon {
+  color: #6b59ca;
+
+  background: #eeeaff;
+}
+
+/* Brands */
+
+.brands .featureIcon {
+  color: #bd608e;
+
+  background: #ffedf5;
+}
+
+/* Products */
+
+.products .featureIcon {
+  color: #327fba;
+
+  background: #e7f5ff;
+}
+
+/* Inventory */
+
+.inventory .featureIcon {
+  color: #268c75;
+
+  background: #e2f8ee;
+}
+
+/* ==========================================
+   15. FEATURE TITLE
+========================================== */
+
+.featureTitle {
+  color: #26344c;
+
+  font-size: 16px;
+  font-weight: 800;
+
+  line-height: 1.8;
+
+  text-align: center;
+}
+
+/* ==========================================
+   16. FEATURE ACTION
+========================================== */
+
+.featureAction {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  color: #767e98;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ==========================================
+   17. PAUSE ANIMATION ON HOVER
+========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  .orbitStage:hover .orbitTrack,
+  .orbitStage:hover .counterRotation {
+    animation-play-state: paused;
+  }
+}
+
+.orbitStage:focus-within .orbitTrack,
+.orbitStage:focus-within .counterRotation {
+  animation-play-state: paused;
+}
+
+/* ==========================================
+   18. ORDERS SECTION
+========================================== */
+
+.ordersSection {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ==========================================
+   19. DUSTY ROSE ORDERS CARD
+========================================== */
+
+.ordersCard {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 22px;
+
+  width: 100%;
+  min-height: 170px;
+
+  padding: 30px 34px;
+
+  overflow: hidden;
+
+  border-radius: 26px;
+
+  /*
+   * Fixed dusty rose color.
+   * No background animation.
+   */
+
+  background: #ac405a;
+
+  color: #ffffff;
+
+  text-decoration: none;
+
+  box-shadow:
+    0 12px 30px rgba(172, 64, 90, 0.18);
+
+  transition:
+    box-shadow 250ms ease;
+}
+
+.ordersCard:hover {
+  box-shadow:
+    0 18px 42px rgba(172, 64, 90, 0.25);
+}
+
+.ordersCard:focus-visible {
+  outline: 3px solid #7267d8;
+  outline-offset: 4px;
+}
+
+/* ==========================================
+   20. ORDERS DECORATIONS
+========================================== */
+
+.ordersCard::before {
+  content: "";
+
+  position: absolute;
+
+  width: 280px;
+  height: 280px;
+
+  top: -145px;
+  left: -80px;
+
+  border-radius: 50%;
+
+  border: 38px solid rgba(255, 255, 255, 0.035);
+
+  pointer-events: none;
+}
+
+.ordersCard::after {
+  content: "";
+
+  position: absolute;
+
+  width: 170px;
+  height: 170px;
+
+  bottom: -115px;
+  right: 18%;
+
+  border-radius: 50%;
+
+  border: 25px solid rgba(255, 255, 255, 0.025);
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   21. ORDERS ICON
+========================================== */
+
+.ordersIcon {
+  position: relative;
+
+  z-index: 1;
+
+  display: flex;
+
+  width: 74px;
+  height: 74px;
+
+  flex-shrink: 0;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 22px;
+
+  background: rgba(255, 255, 255, 0.1);
+
+  color: #ffffff;
+}
+
+/* ==========================================
+   22. ORDERS CONTENT
+========================================== */
+
+.ordersContent {
+  position: relative;
+
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+
+  min-width: 0;
+
+  flex: 1;
+}
+
+.ordersLabel {
+  color: #ffe4eb;
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ordersTitle {
+  color: #ffffff;
+
+  font-size: clamp(20px, 2.5vw, 28px);
+
+  font-weight: 800;
+
+  line-height: 1.6;
+}
+
+/* ==========================================
+   23. ORDERS ACTION
+========================================== */
+
+.ordersAction {
+  position: relative;
+
+  z-index: 1;
+
+  display: inline-flex;
+
+  flex-shrink: 0;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  padding: 13px 18px;
+
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ==========================================
+   24. TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1279px) {
+  .orbitStage {
+    display: flex;
+    flex-direction: column;
+
+    gap: 54px;
+
+    height: auto;
+    min-height: 0;
+
+    padding: 55px 28px 48px;
+  }
+
+  /* Center */
+
+  .orbitCenter {
+    position: relative;
+
+    top: auto;
+    left: auto;
+
+    width: 150px;
+    height: 150px;
+
+    flex-shrink: 0;
+
+    transform: none;
+  }
+
+  .orbitCenter::before {
+    inset: -18px;
+  }
+
+  .orbitCenter::after {
+    inset: -33px;
+  }
+
+  /* Cards grid */
+
+  .orbitTrack {
+    position: relative;
+
+    top: auto;
+    left: auto;
+
+    width: min(100%, 760px);
+    height: auto;
+
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 26px;
+
+    transform: none;
+
+    animation: none;
+  }
+
+  .orbitPosition {
+    position: relative;
+
+    top: auto;
+    left: auto;
+
+    width: 100%;
+
+    transform: none;
+  }
+
+  .counterRotation {
+    animation: none;
+  }
+
+  .featureCard {
+    min-height: 165px;
+  }
+}
+
+/* ==========================================
+   25. MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 599px) {
+  .animatedSection {
+    border-radius: 22px;
+  }
+
+  /* Heading */
+
+  .heading {
+    padding: 28px 14px 0;
+
+    gap: 10px;
+  }
+
+  .headingTitle {
+    font-size: 20px;
+  }
+
+  /* Orbit section */
+
+  .orbitStage {
+    gap: 47px;
+
+    padding: 45px 16px 28px;
+  }
+
+  /* Center */
+
+  .orbitCenter {
+    width: 128px;
+    height: 128px;
+  }
+
+  .centerSubtitle {
+    font-size: 11px;
+  }
+
+  .centerTitle {
+    font-size: 21px;
+  }
+
+  /* Cards */
+
+  .orbitTrack {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+  }
+
+  .featureCard {
+    min-height: 150px;
+
+    gap: 9px;
+
+    padding: 16px 10px;
+
+    border-radius: 19px;
+  }
+
+  .featureIcon {
+    width: 46px;
+    height: 46px;
+
+    border-radius: 14px;
+  }
+
+  .featureTitle {
+    font-size: 13px;
+  }
+
+  .featureAction {
+    font-size: 10px;
+  }
+
+  /* Orders */
+
+  .ordersCard {
+    min-height: 145px;
+
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    padding: 20px;
+
+    border-radius: 22px;
+  }
+
+  .ordersIcon {
+    width: 56px;
+    height: 56px;
+
+    border-radius: 16px;
+  }
+
+  .ordersTitle {
+    font-size: 19px;
+  }
+
+  .ordersLabel {
+    font-size: 11px;
+  }
+
+  .ordersAction {
+    width: 100%;
+
+    padding: 12px;
+
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   26. VERY SMALL PHONES
+========================================== */
+
+@media (max-width: 359px) {
+  .orbitTrack {
+    grid-template-columns: 1fr;
+
+    gap: 16px;
+  }
+
+  .featureCard {
+    min-height: 140px;
+  }
+}
+
+/* ==========================================
+   27. REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .animatedSection,
+  .backgroundCircle,
+  .orbitTrack,
+  .counterRotation,
+  .floatingCard,
+  .orbitCenter::before,
+  .orbitCenter::after {
+    animation: none !important;
+  }
+
+  .featureCard,
+  .ordersCard {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,97 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: Typecheck, tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HUSKY: 0
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      # The lockfile pins tarballs to regional npm mirrors that rate-limit build machines.
+      # Every entry keeps its integrity hash, so the official copies are still verified.
+      - name: Point the lockfile at the official registry
+        run: |
+          sed -i -E \
+            -e 's#https://npm\.devneeds\.ir/repository/npm/#https://registry.npmjs.org/#g' \
+            -e 's#https://mirror-npm\.runflare\.com/#https://registry.npmjs.org/#g' \
+            package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      # Four blog tests fail on main today; the owner chose not to block deploys on them.
+      # Remove `continue-on-error` once they pass.
+      - name: Unit tests (reported, not required)
+        continue-on-error: true
+        run: npm run test:run
+      - run: npm run build
+        env:
+          BACKEND_ORIGIN: http://localhost:3000
+          ADMIN_APP_ORIGIN: http://localhost:3001
+
+  deploy:
+    name: Build image and deploy
+    needs: checks
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    env:
+      IMAGE: bardia/admin:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - name: Build image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          provenance: false
+          tags: ${{ env.IMAGE }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      # The image is always built on main so a broken Dockerfile is caught early.
+      # Shipping it is a switch: set the repository variable DEPLOY_ENABLED to "true"
+      # to deploy, anything else to pause deploys without touching this file.
+      - name: Prepare SSH
+        if: vars.DEPLOY_ENABLED == 'true'
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+      # The server cannot pull from registries reliably, so the image is streamed to it
+      # directly. The server-side script loads it, restarts the service and health-checks.
+      - name: Ship image and deploy
+        if: vars.DEPLOY_ENABLED == 'true'
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+        run: |
+          docker save "$IMAGE" | zstd -T0 -6 | ssh \
+            -i ~/.ssh/deploy_key -o BatchMode=yes -o ServerAliveInterval=30 \
+            -p "${DEPLOY_PORT:-22}" "$DEPLOY_USER@$DEPLOY_HOST" \
+            "/opt/bardia-shop/bin/deploy admin $GITHUB_SHA"

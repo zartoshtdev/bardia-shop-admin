@@ -1,0 +1,398 @@
+.shell {
+  padding: 14px;
+  border-radius: 28px;
+  border: 1px solid #ded4cb;
+  background: linear-gradient(140deg, #f4efe9, #ebe5df);
+}
+
+.frame {
+  position: relative;
+  isolation: isolate;
+  border: 2px solid #cac0b9;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #e9e2dc;
+}
+
+.frameOn {
+  border-color: #9f7880;
+  box-shadow:
+    0 0 0 1px #cfa5a7 inset,
+    0 10px 33px #a96f7420;
+}
+
+.canvas {
+  position: relative;
+  min-height: 256px;
+  overflow: hidden;
+  border-radius: 23px;
+
+  background:
+    radial-gradient(ellipse at 17% 23%, #f8eee8 0%, transparent 46%),
+    radial-gradient(ellipse at 78% 74%, #dbccc7 0%, transparent 56%),
+    linear-gradient(140deg, #e9e4dd, #d9d4ce);
+
+  filter: saturate(0.43);
+
+  transition:
+    background 0.7s ease,
+    filter 0.7s ease;
+}
+
+.canvasOn {
+  filter: saturate(1.18);
+
+  background:
+    radial-gradient(ellipse at 17% 20%, #ffe9d9 0%, transparent 48%),
+    radial-gradient(ellipse at 85% 78%, #e2aeb9 0%, transparent 55%),
+    linear-gradient(130deg, #efe3dc, #d6bfbd 68%, #dcb4b4);
+}
+
+.canvasLimit {
+  filter: grayscale(0.93) opacity(0.76);
+}
+
+.softGrid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.23;
+
+  background-image:
+    linear-gradient(#fff9f5 1px, transparent 1px),
+    linear-gradient(90deg, #fff9f5 1px, transparent 1px);
+
+  background-size: 40px 40px;
+
+  mask-image: linear-gradient(100deg, transparent, #000 40%, transparent);
+}
+
+.ambient {
+  position: absolute;
+  width: 245px;
+  height: 245px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.3;
+  filter: blur(24px);
+  transition: opacity 0.5s;
+}
+
+.ambientLeft {
+  left: -55px;
+  top: -118px;
+  background: #e9b6a9;
+}
+
+.ambientRight {
+  right: -88px;
+  bottom: -100px;
+  background: #ad8b99;
+}
+
+.canvasOn .ambient {
+  opacity: 0.76;
+}
+
+.canvasOn .ambientLeft {
+  animation: driftLeft 7s ease-in-out infinite alternate;
+}
+
+.canvasOn .ambientRight {
+  animation: driftRight 9s ease-in-out infinite alternate;
+}
+
+.mote {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 1px solid #a16f78;
+  background: #fff5ec;
+  border-radius: 50%;
+  opacity: 0.3;
+}
+
+.moteOne {
+  top: 23%;
+  left: 21%;
+}
+
+.moteTwo {
+  top: 65%;
+  right: 16%;
+  width: 5px;
+  height: 5px;
+}
+
+.moteThree {
+  bottom: 15%;
+  left: 31%;
+  width: 4px;
+  height: 4px;
+}
+
+.canvasOn .mote {
+  opacity: 0.95;
+  animation: sparkle 2.7s ease-in-out infinite alternate;
+}
+
+.canvasOn .moteTwo {
+  animation-delay: 0.65s;
+}
+
+.canvasOn .moteThree {
+  animation-delay: 1.25s;
+}
+
+.robot {
+  position: absolute;
+  width: min(350px, 84%);
+  max-height: 258px;
+  height: 100%;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.83;
+  overflow: visible;
+
+  filter: drop-shadow(0 12px 18px #77646b50);
+
+  pointer-events: none;
+}
+
+.robotAwake {
+  opacity: 1;
+}
+
+.robotAwake .robotHead {
+  animation: headAwake 3.2s ease-in-out infinite;
+
+  transform-origin: 180px 160px;
+}
+
+.robotAwake .robotBody {
+  animation: breathe 3.2s ease-in-out infinite;
+
+  transform-origin: 180px 220px;
+}
+
+.robotAwake .halo {
+  animation: halo 3.4s ease-in-out infinite alternate;
+}
+
+.robotAwake .antenna,
+.robotAwake .powerLight {
+  animation: pulse 1.3s ease-in-out infinite alternate;
+}
+
+.robotAwake .robotSignals {
+  animation: pulse 1.5s ease-in-out infinite alternate;
+}
+
+/* Short bright rose segment racing around the rectangle. */
+
+.racingBorder {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.racingBorder rect {
+  x: 2px;
+  y: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+
+  fill: none;
+  stroke: #cd395d;
+  stroke-width: 4.5px;
+  stroke-linecap: round;
+  stroke-dasharray: 10 90;
+
+  filter: drop-shadow(0 0 4px #ec5f7f);
+
+  animation: race 1.25s linear infinite;
+}
+
+.center {
+  position: relative;
+  z-index: 5;
+
+  min-height: 256px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+
+  padding: 20px 18px 18px;
+}
+
+.cancel {
+  border: 1px solid #a95c6a;
+  border-radius: 13px;
+  background: #fff6f1e9;
+  color: #893649;
+  font-weight: 700;
+  font-size: 14px;
+
+  min-height: 44px;
+  padding: 10px 24px;
+
+  box-shadow: 0 3px 16px #6f454329;
+
+  backdrop-filter: blur(7px);
+}
+
+.cancel:hover:not(:disabled) {
+  background: white;
+}
+
+.cancel:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.limit {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+
+  border: 1px solid #b9aba6;
+  background: #eeeae8e8;
+  border-radius: 15px;
+  padding: 12px 16px;
+
+  text-align: center;
+  color: #5d5052;
+
+  box-shadow: 0 4px 15px #5743431c;
+}
+
+.limit strong {
+  font-size: 14px;
+}
+
+.limit span {
+  font-size: 12px;
+}
+
+.timer {
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.quota {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: #756b6a;
+}
+
+@keyframes race {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes driftLeft {
+  to {
+    transform: translate(55px, 36px);
+  }
+}
+
+@keyframes driftRight {
+  to {
+    transform: translate(-65px, -25px);
+  }
+}
+
+@keyframes sparkle {
+  to {
+    transform: translateY(-13px) scale(1.45);
+
+    opacity: 0.25;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    transform: translateY(3px) scaleX(1.008);
+  }
+}
+
+@keyframes headAwake {
+  50% {
+    transform: translateY(-6px) rotate(-1.5deg);
+  }
+}
+
+@keyframes halo {
+  to {
+    opacity: 0.42;
+
+    transform: scale(1.06);
+    transform-origin: 180px 128px;
+  }
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame *,
+  .frame *::before,
+  .frame *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Temporary feedback centered over the AI background. */
+
+.feedback {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  pointer-events: none;
+}
+
+.feedback strong {
+  display: block;
+  max-width: min(100%, 480px);
+  padding: 13px 20px;
+  border: 2px solid;
+  border-radius: 16px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.9;
+  text-align: center;
+  box-shadow: 0 10px 26px #43302d22;
+  backdrop-filter: blur(14px);
+}
+
+.feedbackOk strong {
+  color: #185637;
+  background: #effbf1f2;
+  border-color: #4ca575;
+}
+
+.feedbackError strong {
+  color: #8b2530;
+  background: #fff0f0f2;
+  border-color: #c95c67;
+}

@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@import "../shared/styles/tokens.css";
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+
+  direction: rtl;
+  text-align: right;
+
+  background: var(--color-canvas);
+  color: var(--color-ink);
+
+  font-family: var(--font-sans);
+  line-height: 1.7;
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: var(--color-brand-soft);
+  color: var(--color-ink);
+}

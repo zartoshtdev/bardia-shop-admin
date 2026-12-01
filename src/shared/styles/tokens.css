@@ -1,0 +1,39 @@
+@theme {
+  /* Typography */
+  --font-sans: "Vazirmatn Variable", Tahoma, sans-serif;
+
+  /* Brand */
+  --color-brand: #a94f6b;
+  --color-brand-hover: #923d59;
+  --color-brand-soft: #f8eaee;
+
+  /* Base surfaces */
+  --color-canvas: #f8f7f8;
+  --color-surface: #ffffff;
+
+  /* Text */
+  --color-ink: #26252a;
+  --color-muted: #716a70;
+
+  /* Borders */
+  --color-border: #eae5e7;
+
+  /* Semantic colors */
+  --color-danger: #b42341;
+  --color-danger-soft: #fdecef;
+
+  --color-success: #166534;
+  --color-success-soft: #ecfdf3;
+
+  --color-warning: #92400e;
+  --color-warning-soft: #fff6e5;
+
+  --color-info: #285d85;
+  --color-info-soft: #edf6fc;
+
+  /* Shadows */
+  --shadow-card: 0 4px 24px rgb(38 37 42 / 5%);
+
+  /* Border radius */
+  --radius-card: 1rem;
+}

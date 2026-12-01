@@ -1,0 +1,78 @@
+# Dependencies
+node_modules
+
+# Next.js
+.next
+out
+build
+dist
+
+# Testing
+coverage
+storybook-static
+test-results
+playwright-report
+playwright/.cache
+
+# TypeScript
+*.tsbuildinfo
+
+# Tool caches
+.turbo
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Environment
+.env*
+!.env.example
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Storybook
+*storybook.log
+
+# GitHub publication
+.env*
+node_modules/
+.next/
+coverage/
+dist/
+.turbo/
+.vscode/
+.bardia-backups/
+checkout-clear-backup/
+*.zip
+*.bak
+*.backup
+*.dump
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+*.tsbuildinfo
+*.sqlite
+*.db
+
+# Development backups and diagnostic outputs
+refactor-backups/
+test-results*/
+playwright-report/
+DATE_TIME_AUDIT_REPORT.txt
+*.tsbuildinfo
